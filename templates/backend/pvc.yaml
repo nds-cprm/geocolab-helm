@@ -1,0 +1,28 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: {{ include "geocolab.backend.fullname" . }}
+  labels:
+    {{- include "geocolab.labels" . | nindent 4 }}
+    {{- include "geocolab.backend.extraSelectorLabels" . | nindent 4 }}
+{{- with .Values.backend.pvc }}
+  {{- if .keep }}
+  annotations:
+    helm.sh/resource-policy: keep
+  {{- end }}
+spec:
+  volumeMode: Filesystem
+  {{- if .volumeName }}
+  volumeName: {{ .volumeName | quote }}
+  {{- end }}
+  accessModes:
+    {{- range .storage.accessModes }}
+    - {{ . }}
+    {{- end }}
+  {{- if or .storage.className .volumeName }}
+  storageClassName: {{ (ternary "" .storage.className (and (hasKey . "volumeName") (ne .volumeName "")) ) | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .storage.size }}
+{{- end }}

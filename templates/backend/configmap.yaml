@@ -1,0 +1,23 @@
+{{- $prefix := ternary "https" "http" (and .Values.ingress.enabled (not (empty .Values.ingress.tls))) -}}
+{{- $host := ternary (first .Values.ingress.hosts).host ( include "geocolab.frontend.fullname" . ) .Values.ingress.enabled -}}
+{{- $port := ternary "" (.Values.frontend.service.port | toString) .Values.ingress.enabled -}}
+{{- $url := (printf "%s://%s:%s" $prefix $host $port) | trimSuffix ":" -}}
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: {{ include "geocolab.backend.fullname" . }}
+  labels:
+    {{- include "geocolab.labels" . | nindent 4 }}
+    {{- include "geocolab.backend.extraSelectorLabels" . | nindent 4 }}
+data:
+  {{- with .Values.config }}
+  GEOCOLAB_AMBIENTE: {{ .ambiente | upper | quote }}
+  GEOCOLAB_VOLUME: {{ .mountPath | quote }}
+  {{- $allowedHosts := .allowedHosts }}
+  {{- if not (has $url $allowedHosts) }}
+    {{- $allowedHosts = append $allowedHosts $url }}
+  {{- end }}
+  GEOCOLAB_ALLOWED_HOSTS: {{ join "," $allowedHosts }}  
+  GEOCOLAB_HOST: {{ $url }} 
+  GOOGLE_REDIRECT: {{ printf "%s/login/google" $url }}
+  {{- end }}

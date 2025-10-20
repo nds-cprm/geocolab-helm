@@ -1,0 +1,47 @@
+{{- $frontendHost := include "geocolab.frontend.fullname" . -}}
+{{- $frontendPort := .Values.frontend.service.port | toString -}}
+{{- $backendHost := include "geocolab.backend.fullname" . -}}
+{{- $backendPort := .Values.backend.service.port | toString -}}
+
+{{- $ingressHost := ternary (first .Values.ingress.hosts).host "" .Values.ingress.enabled -}}
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: {{ $frontendHost }}
+  labels:
+    {{- include "geocolab.labels" . | nindent 4 }}
+    {{- include "geocolab.frontend.extraSelectorLabels" . | nindent 4 }}
+data:
+  default.conf: |-
+    server {
+      listen {{ $frontendPort }};
+      server_name {{ if $ingressHost -}} {{ $ingressHost -}} {{ end }} {{ $frontendHost }} localhost;
+
+      default_type application/octet-stream;
+
+      gzip                    on;
+      gzip_comp_level         6;
+      gzip_vary               on;
+      gzip_min_length         1000;
+      gzip_proxied            any;
+      gzip_types              text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript;
+      gzip_buffers            16 8k;
+      client_max_body_size    {{ .Values.config.maxBodySize }};
+
+      index  index.html index.htm;
+      
+      location / {
+        root /usr/share/nginx/html;
+        try_files $uri $uri/ /index.html;
+      }
+
+      location /geo-colab-backend/api {
+        proxy_pass {{ printf "http://%s:%s/geo-colab-backend/api" (include "geocolab.backend.fullname" .) $backendPort }};
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      }
+    }
