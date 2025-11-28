@@ -13,13 +13,13 @@ metadata:
     {{- include "geocolab.backend.extraSelectorLabels" . | nindent 4 }}
 data:
   {{- with .Values.config }}
-  GEOCOLAB_AMBIENTE: {{ .ambiente | upper | quote }}
-  GEOCOLAB_VOLUME: {{ .mountPath | quote }}
+  HYBRAS_AMBIENTE: {{ .ambiente | upper | quote }}
+  HYBRAS_VOLUME: {{ .mountPath | quote }}
   {{- $allowedHosts := .allowedHosts }}
   {{- if not (has $url $allowedHosts) }}
     {{- $allowedHosts = append $allowedHosts $url }}
   {{- end }}
-  GEOCOLAB_ALLOWED_HOSTS: {{ join "," $allowedHosts }}  
-  GEOCOLAB_HOST: {{ $url }} 
-  GEOCOLAB_GOOGLE_REDIRECT: {{ printf "%s/login/google" $url }}
+  HYBRAS_ALLOWED_HOSTS: {{ join "," $allowedHosts }}  
+  HYBRAS_HOST: {{ $url }} 
+  HYBRAS_GOOGLE_REDIRECT: {{ printf "%s/login/google" $url }}
   {{- end }}

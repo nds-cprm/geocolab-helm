@@ -35,8 +35,8 @@ data:
         try_files $uri $uri/ /index.html;
       }
 
-      location /geo-colab-backend/api {
-        proxy_pass {{ printf "http://%s:%s/geo-colab-backend/api" (include "geocolab.backend.fullname" .) $backendPort }};
+      location /hybras-colab-backend/api {
+        proxy_pass {{ printf "http://%s:%s/hybras-colab-backend/api" (include "geocolab.backend.fullname" .) $backendPort }};
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "Upgrade";
