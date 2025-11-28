@@ -45,22 +45,28 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.backend.service.port }}
-              protocol: TCP          
-          livenessProbe:
-            httpGet:
-              path: /
-              port: http
-            initialDelaySeconds: 120
+              protocol: TCP
+          # livenessProbe:
+          #   httpGet:
+          #     path: /geo-colab-backend
+          #     port: http
+          #   initialDelaySeconds: 120
+          # startupProbe:
+          #   httpGet:
+          #     path: /geo-colab-backend
+          #     port: http
           envFrom:
             - configMapRef:
-                name: {{ $fullName }}
-            - secretRef:
                 name: {{ $fullName }}
           resources:
             {{- toYaml .Values.backend.resources | nindent 12 }}
           volumeMounts:
             - name: uploads
               mountPath: {{ .Values.config.mountPath }}
+            - name: secrets
+              mountPath: /.secret
+              subPath: .secret
+              readOnly: true
           {{- with .Values.backend.volumeMounts }}
             {{- toYaml . | nindent 12 }}
           {{- end }}      
@@ -68,6 +74,9 @@ spec:
         - name: uploads 
           persistentVolumeClaim:
             claimName: {{ $fullName }}
+        - name: secrets
+          secret:
+            secretName: {{ $fullName }}      
       {{- with .Values.backend.volumes }}
         {{- toYaml . | nindent 8 }}
       {{- end }}

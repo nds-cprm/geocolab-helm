@@ -47,6 +47,11 @@ config:
   google:
     clientID: ""
     secret: ""
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    user: hybrasteste@gmail.com
+    password: zheh iowm rgxy juqr
 
 frontend:
   replicaCount: 1
