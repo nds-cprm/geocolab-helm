@@ -58,6 +58,7 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ $fullName }}
+              prefix: {{( printf "%s_" .Values.config.appName ) | upper  }}
           resources:
             {{- toYaml .Values.backend.resources | nindent 12 }}
           volumeMounts:

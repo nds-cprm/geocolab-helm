@@ -34,6 +34,7 @@ ingress:
 
 config:
   ambiente: dev
+  appName: geocolab  # Only support Geocolab & Hybras
   # host -> pegar de ingress ou service
   mountPath: /mnt/geocolab
   maxBodySize: 256M
