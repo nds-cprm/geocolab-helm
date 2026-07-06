@@ -53,6 +53,8 @@ config:
     port: 587
     user: hybrasteste@gmail.com
     password: zheh iowm rgxy juqr
+  proxy:
+    proto: ""
 
 frontend:
   replicaCount: 1

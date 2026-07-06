@@ -1,4 +1,5 @@
-{{- $prefix := ternary "https" "http" (and .Values.ingress.enabled (not (empty .Values.ingress.tls))) -}}
+{{- $hasIngressTLS := not (empty .Values.ingress.tls) -}}
+{{- $prefix := .Values.config.proxy.proto | default (ternary "https" "http" (and .Values.ingress.enabled $hasIngressTLS)) -}}
 {{/*- $host := ternary (first .Values.ingress.hosts).host ( include "geocolab.frontend.fullname" . ) .Values.ingress.enabled -*/}}
 {{- $host := (first .Values.ingress.hosts).host -}}
 {{/*- $port := ternary "" (.Values.frontend.service.port | toString) .Values.ingress.enabled -*/}}
