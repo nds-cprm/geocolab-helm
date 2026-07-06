@@ -74,7 +74,7 @@ spec:
       volumes:
         - name: uploads 
           persistentVolumeClaim:
-            claimName: {{ $fullName }}
+            claimName: {{ include "geocolab.fullname" . }}-data
         - name: secrets
           secret:
             secretName: {{ $fullName }}      

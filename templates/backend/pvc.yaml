@@ -1,7 +1,7 @@
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
-  name: {{ include "geocolab.backend.fullname" . }}
+  name: {{ include "geocolab.fullname" . }}-data
   labels:
     {{- include "geocolab.labels" . | nindent 4 }}
     {{- include "geocolab.backend.extraSelectorLabels" . | nindent 4 }}
