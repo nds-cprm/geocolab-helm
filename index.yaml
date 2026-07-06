@@ -1,0 +1,19 @@
+apiVersion: v1
+entries:
+  geocolab:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-07-06T19:52:19.756257554Z"
+    dependencies:
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 15.2.4
+    description: A Helm chart for Kubernetes
+    digest: 3209f670fc410d256980a31c714f10cdb1c02dc105f3292e415f4c5b112cd7f5
+    name: geocolab
+    type: application
+    urls:
+    - https://github.com/nds-cprm/geocolab-helm/releases/download/geocolab-0.1.0/geocolab-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-07-06T19:52:19.756272516Z"
